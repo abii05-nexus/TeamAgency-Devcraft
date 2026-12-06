@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>💰 Expense Tracker</h1>
+
+        <div class="header-buttons">
+            <button class="dark-btn" onclick="toggleMode()">
+                🌙 Dark Mode
+            </button>
+
+            <button class="reset-btn" onclick="resetAllData()">
+                🗑 Reset
+            </button>
+        </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="cards">
+
+        <div class="card income">
+            <h3>Total Income</h3>
+            <h2>₹<span id="income">0</span></h2>
+        </div>
+
+        <div class="card expense">
+            <h3>Total Expense</h3>
+            <h2>₹<span id="expense">0</span></h2>
+        </div>
+
+        <div class="card balance">
+            <h3>Balance</h3>
+            <h2>₹<span id="balance">0</span></h2>
+        </div>
+
+    </div>
+
+    <!-- Transaction Counter -->
+    <div class="counter">
+        Total Transactions :
+        <span id="count">0</span>
+    </div>
+
+    <!-- Form -->
+    <form id="transactionForm">
+
+        <input
+            type="text"
+            id="desc"
+            placeholder="Enter Description"
+            required
+        >
+
+        <input
+            type="number"
+            id="amount"
+            placeholder="Enter Amount"
+            required
+        >
+
+        <select id="type">
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+        </select>
+
+        <button type="submit">
+            Add Transaction
+        </button>
+
+    </form>
+
+    <!-- Search -->
+    <input
+        type="text"
+        id="search"
+        placeholder="🔍 Search Transaction..."
+        onkeyup="searchTransaction()"
+    >
+
+    <!-- Filter Buttons -->
+    <div class="filters">
+
+        <button onclick="showAll()" type="button">
+            All
+        </button>
+
+        <button onclick="showIncome()" type="button">
+            Income
+        </button>
+
+        <button onclick="showExpense()" type="button">
+            Expense
+        </button>
+
+    </div>
+
+    <!-- Transaction List -->
+    <ul id="transactionList"></ul>
+
+</div>
+
+<!-- Floating Add Button -->
+<button
+    class="fab"
+    onclick="focusInput()"
+>
+    +
+</button>
+
+<script src="state.js"></script>
+<script src="render.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

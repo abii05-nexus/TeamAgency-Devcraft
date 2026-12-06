@@ -1,0 +1,286 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    transition:0.3s;
+}
+
+.container{
+    width:950px;
+    max-width:100%;
+    background:#ffffff;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.2);
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.header h1{
+    color:#333;
+}
+
+.header-buttons{
+    display:flex;
+    gap:10px;
+}
+
+.dark-btn,
+.reset-btn{
+    border:none;
+    color:white;
+    padding:10px 15px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.dark-btn{
+    background:#222;
+}
+
+.reset-btn{
+    background:#f44336;
+}
+
+.dark-btn:hover,
+.reset-btn:hover{
+    transform:scale(1.05);
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.card{
+    color:white;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px) scale(1.03);
+}
+
+.income{
+    background:linear-gradient(135deg,#00c853,#64dd17);
+}
+
+.expense{
+    background:linear-gradient(135deg,#ff1744,#ff5252);
+}
+
+.balance{
+    background:linear-gradient(135deg,#2979ff,#00b0ff);
+}
+
+.counter{
+    font-size:18px;
+    font-weight:bold;
+    margin-bottom:15px;
+    color:#333;
+}
+
+form{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr auto;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+input,
+select,
+button{
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    outline:none;
+}
+
+input:focus,
+select:focus{
+    border-color:#2979ff;
+}
+
+form button{
+    background:#2979ff;
+    color:white;
+    border:none;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+form button:hover{
+    background:#1565c0;
+}
+
+#search{
+    width:100%;
+    margin-bottom:15px;
+}
+
+.filters{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.filters button{
+    background:#444;
+    color:white;
+    border:none;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.filters button:hover{
+    background:#222;
+}
+
+ul{
+    list-style:none;
+}
+
+li{
+    background:#f5f5f5;
+    margin-bottom:12px;
+    padding:15px;
+    border-radius:12px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    transition:0.3s;
+}
+
+li:hover{
+    transform:translateX(6px);
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.actions button{
+    margin-left:5px;
+    border:none;
+    color:white;
+    cursor:pointer;
+    padding:8px 12px;
+}
+
+.edit-btn{
+    background:#ff9800;
+}
+
+.edit-btn:hover{
+    background:#ef6c00;
+}
+
+.delete-btn{
+    background:#f44336;
+}
+
+.delete-btn:hover{
+    background:#d32f2f;
+}
+
+.fab{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    border:none;
+    background:#2979ff;
+    color:white;
+    font-size:30px;
+    cursor:pointer;
+    box-shadow:0 5px 20px rgba(0,0,0,0.3);
+    transition:0.3s;
+}
+
+.fab:hover{
+    transform:scale(1.1);
+}
+
+.dark{
+    background:#121212;
+}
+
+.dark .container{
+    background:#1e1e1e;
+}
+
+.dark h1,
+.dark .counter{
+    color:white;
+}
+
+.dark li{
+    background:#333;
+    color:white;
+}
+
+.dark input,
+.dark select{
+    background:#2a2a2a;
+    color:white;
+    border:1px solid #444;
+}
+
+.dark #search{
+    background:#2a2a2a;
+    color:white;
+}
+
+@media(max-width:768px){
+    .cards{
+        grid-template-columns:1fr;
+    }
+    form{
+        grid-template-columns:1fr;
+    }
+    .header{
+        flex-direction:column;
+        gap:15px;
+    }
+    .header-buttons{
+        width:100%;
+        justify-content:center;
+    }
+}
+
+@media(max-width:320px){
+    body{padding:8px;}
+    .container{padding:15px;}
+    h1{font-size:1.3rem;}
+    .header{flex-direction:column;gap:10px;text-align:center;}
+    .header-buttons{justify-content:center;}
+    .cards{gap:10px;}
+    .card{padding:12px;}
+    form{grid-template-columns:1fr;gap:8px;}
+    input,select,button{padding:8px;font-size:0.85rem;}
+    .filters{flex-direction:column;gap:5px;}
+    li{flex-direction:column;gap:8px;text-align:center;}
+    .actions{justify-content:center;}
+    .fab{width:50px;height:50px;font-size:24px;right:10px;bottom:10px;}
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive News Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>📰 Interactive News Hub</h1>
+    <p>Latest Trending Stories</p>
+    <div class="search-filters">
+        <input type="text" id="searchInput" placeholder="Search news..." />
+        <button id="searchBtn">Search</button>
+        <select id="categorySelect">
+            <option value="">All Categories</option>
+            <option value="technology">Technology</option>
+            <option value="business">Business</option>
+            <option value="sports">Sports</option>
+            <option value="health">Health</option>
+            <option value="entertainment">Entertainment</option>
+            <option value="science">Science</option>
+        </select>
+    </div>
+</header>
+
+<div id="loader">Loading News...</div>
+
+<div id="newsContainer"></div>
+
+<!-- Popup Modal -->
+<div id="modal" class="modal">
+
+    <span id="closeBtn">&times;</span>
+
+    <div class="modal-content">
+
+        <img id="modalImage">
+
+        <div class="modal-body">
+
+            <h2 id="modalTitle"></h2>
+
+            <p id="modalDesc"></p>
+
+            <div id="modalDate"></div>
+
+            <div id="modalLocation"></div>
+
+            <div id="modalLink"></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="api.js"></script>
+<script src="render.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
